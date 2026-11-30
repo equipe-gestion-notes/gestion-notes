@@ -4,7 +4,8 @@ import argparse
 from .classement import classer
 from .export import exporter_csv
 from .lecture import lire_csv
-from .notes import mention
+from .notes import admis, mention
+
 
 
 def main(argv=None):
