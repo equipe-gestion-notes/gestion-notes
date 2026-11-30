@@ -1,10 +1,11 @@
 """Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
+
 import argparse
 
 from .classement import classer, trier
 from .export import exporter_csv
 from .lecture import lire_csv
-from .notes import mention
+from .notes import admis, mention
 
 
 def main(argv=None):
