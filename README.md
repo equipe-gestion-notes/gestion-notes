@@ -6,11 +6,47 @@ C'est le dépôt de départ du TP final du cours « Versionning avec Git et GitH
 
 ## Installation
 
-```bash
+Prérequis : Python 3.10 ou plus récent, et Git.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/equipe-gestion-notes/gestion-notes.git
+cd gestion-notes
 python -m venv .venv
-# Windows (Git Bash) : source .venv/Scripts/activate
-# Linux / macOS      : source .venv/bin/activate
+.venv\Scripts\activate
 pip install -e ".[dev]"
+```
+
+Si PowerShell refuse d'activer l'environnement, lancez une fois :
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+### Linux
+
+```bash
+git clone https://github.com/equipe-gestion-notes/gestion-notes.git
+cd gestion-notes
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+### macOS
+
+```bash
+git clone https://github.com/equipe-gestion-notes/gestion-notes.git
+cd gestion-notes
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+### Pour les contributeurs
+
+Activez les hooks partagés (voir `CONTRIBUTING.md`) :
+
+```bash
+git config core.hooksPath .githooks
 ```
 
 ## Utilisation
