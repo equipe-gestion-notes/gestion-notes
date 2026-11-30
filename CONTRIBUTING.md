@@ -6,8 +6,17 @@ git config user.name "Votre Nom"
 git config user.email "email-de-votre-compte-github"
 
 ## Hooks partagés
-Les hooks du dossier .githooks/ sont versionnés. Chaque membre les active une fois :
-git config core.hooksPath .githooks
+Les hooks du dossier `.githooks/` sont versionnés. Chaque membre les active une fois, après le clone :
+
+    git config core.hooksPath .githooks
+
+- `commit-msg` refuse un message qui ne suit pas Conventional Commits.
+- `pre-commit` refuse un fichier `.env`, une clé privée et tout fichier de plus de 5 Mo.
+
+Sous Windows, le fichier `.gitattributes` force les fins de ligne Unix (LF) sur les hooks : sans lui, ils ne s'exécutent pas.
+Un hook peut être contourné avec `--no-verify` : c'est interdit dans l'équipe, et la CI revérifie les messages de commit.
+
+Pour vérifier que les hooks sont actifs : `git commit --allow-empty -m "test"` doit être refusé.
 
 ## Branches (GitFlow)
 - main : versions publiées, protégée

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Refuse un message de commit qui ne suit pas Conventional Commits.
+# Format attendu : type(portée): description   (la portée est facultative)
+
+premiere_ligne=$(grep -v '^#' "$1" | head -n 1)
+
+# Messages créés par Git lui-même : on les laisse passer
+case "$premiere_ligne" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*) exit 0 ;;
+esac
+
+types="feat|fix|docs|style|refactor|test|chore|ci|build|perf|revert"
+if printf '%s\n' "$premiere_ligne" | grep -Eq "^($types)(\([a-z0-9._-]+\))?!?: .+"; then
+  exit 0
+fi
+
+echo "ERREUR : message de commit refusé." >&2
+echo "  Reçu   : $premiere_ligne" >&2
+echo "  Format : type(portée): description" >&2
+echo "  Types  : feat, fix, docs, style, refactor, test, chore, ci, build, perf, revert" >&2
+echo "  Exemple: feat(notes): moyenne pondérée" >&2
+exit 1
