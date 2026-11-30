@@ -2,6 +2,8 @@
 
 Petit outil en Python qui calcule les moyennes, les mentions et le classement d'une promotion à partir d'un fichier CSV.
 
+**Site du projet :** https://equipe-gestion-notes.github.io/gestion-notes/
+
 C'est le dépôt de départ du TP final du cours « Versionning avec Git et GitHub » (Bachelor 3, KEYCE). Le code est volontairement simple : ce qui compte dans ce TP, c'est la façon dont votre équipe le fait évoluer avec Git et GitHub.
 
 ## Installation
@@ -53,7 +55,21 @@ git config core.hooksPath .githooks
 
 ```bash
 python -m gestion_notes donnees/exemple.csv
+python -m gestion_notes donnees/exemple.csv --tri nom
 python -m gestion_notes donnees/exemple.csv --export classement.csv
+```
+
+Options : `--tri moyenne` (par défaut) ou `--tri nom` choisit l'ordre d'affichage, `--export FICHIER` exporte le classement en CSV.
+
+Exemple de sortie :
+
+```text
+  1  Carine        17.00  Très bien   Admis
+  2  Emmanuel      15.00  Bien        Admis
+  3  Abena         13.00  Assez bien  Admis
+  4  Bella         13.00  Assez bien  Admis
+  5  Fanta         11.00  Passable    Admis
+  6  Daouda         9.33  Ajourné     Ajourné
 ```
 
 ## Tests
