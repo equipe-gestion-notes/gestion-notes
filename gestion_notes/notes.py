@@ -10,6 +10,7 @@ def moyenne(notes, coefficients=None):
     total = sum(note * coef for note, coef in zip(notes, coefficients, strict=True))
     return round(total / sum(coefficients), 2)
 
+
 def mention(m):
     """Mention correspondant à une moyenne sur 20."""
     if m < 10:
