@@ -1,4 +1,3 @@
-```yaml
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -14,4 +13,3 @@ updates:
     commit-message:
       prefix: "chore"
       include: scope
-```
