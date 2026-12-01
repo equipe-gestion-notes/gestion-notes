@@ -1,0 +1,15 @@
+# Responsable par défaut
+* @YASMINEAMA
+
+# Workflows GitHub Actions
+/.github/workflows/ @essolambert7
+
+# Documentation
+*.md @morokov6666
+
+# Code et tests Python
+/gestion_notes/ @Soureya-k
+/tests/ @Soureya-k
+
+# Hooks et qualité
+/.githooks/ @Hakunamatata40

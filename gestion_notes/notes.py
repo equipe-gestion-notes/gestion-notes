@@ -1,9 +1,16 @@
 """Calcul des moyennes et des mentions."""
 
 
-def moyenne(notes):
-    """Moyenne arithmétique d'une liste de notes sur 20."""
-    return round(sum(notes) / len(notes), 2)
+def moyenne(notes, coefficients=None):
+    """Moyenne d'une liste de notes sur 20, pondérée si des coefficients sont donnés."""
+    if not notes:
+        raise ValueError("Impossible de calculer la moyenne d'une liste vide.")
+    if coefficients is None:
+        coefficients = [1] * len(notes)
+    if len(coefficients) != len(notes):
+        raise ValueError("Il faut autant de coefficients que de notes.")
+    total = sum(note * coef for note, coef in zip(notes, coefficients, strict=True))
+    return round(total / sum(coefficients), 2)
 
 
 def mention(m):
@@ -16,7 +23,10 @@ def mention(m):
         return "Assez bien"
     if m < 16:
         return "Bien"
-    return "Très bien"
+    if m < 18:
+        return "Très bien"
+    return "Excellent"
+
 
 
 def admis(m):

@@ -1,0 +1,42 @@
+#!/bin/sh
+# Refuse : un fichier .env, une clé privée, tout fichier de plus de 5 Mo.
+
+LIMITE=$((5 * 1024 * 1024))
+MOT="KEY"   # découpé pour que ce fichier ne se bloque pas lui-même
+erreur=0
+
+fichiers=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$fichiers" ] && exit 0
+
+while IFS= read -r f; do
+  nom=$(basename "$f")
+
+  # 1. Fichier .env (seul .env.example est autorisé)
+  case "$nom" in
+    .env.example) ;;
+    .env|.env.*)
+      echo "ERREUR : fichier de secrets interdit : $f" >&2; erreur=1 ;;
+  esac
+
+  # 2. Clé privée (par le nom ou par le contenu)
+  case "$nom" in
+    id_rsa|id_dsa|id_ecdsa|id_ed25519|*.pem|*.key|*.p12|*.pfx)
+      echo "ERREUR : fichier de clé privée interdit : $f" >&2; erreur=1 ;;
+  esac
+  if git show ":$f" 2>/dev/null | grep -Eq -- "-----BEGIN ([A-Z]+ )*PRIVATE $MOT-----"; then
+    echo "ERREUR : clé privée détectée dans : $f" >&2; erreur=1
+  fi
+
+  # 3. Taille maximale : 5 Mo
+  taille=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$taille" -gt "$LIMITE" ]; then
+    echo "ERREUR : $f dépasse 5 Mo ($((taille / 1024)) Ko)" >&2; erreur=1
+  fi
+done <<LISTE
+$fichiers
+LISTE
+
+if [ "$erreur" -ne 0 ]; then
+  echo "Commit refusé. Retirez le fichier avec : git restore --staged <fichier>" >&2
+fi
+exit $erreur
