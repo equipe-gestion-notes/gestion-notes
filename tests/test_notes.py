@@ -30,3 +30,8 @@ def test_moyenne_ponderee():
 def test_moyenne_coefficients_mauvaise_longueur():
     with pytest.raises(ValueError):
         moyenne([10, 12], [1])
+
+
+def test_moyenne_liste_vide():
+    with pytest.raises(ValueError):
+        moyenne([])

@@ -3,6 +3,8 @@
 
 def moyenne(notes, coefficients=None):
     """Moyenne d'une liste de notes sur 20, pondérée si des coefficients sont donnés."""
+    if not notes:
+        raise ValueError("Impossible de calculer la moyenne d'une liste vide.")
     if coefficients is None:
         coefficients = [1] * len(notes)
     if len(coefficients) != len(notes):
