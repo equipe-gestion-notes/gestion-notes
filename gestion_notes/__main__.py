@@ -1,3 +1,4 @@
+
 """Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
 
 import argparse
@@ -24,6 +25,9 @@ def main(argv=None):
     if args.export:
         exporter_csv(lignes, args.export)
         print(f"Classement exporté dans {args.export}")
+    if args.json:
+        exporter_json(lignes, args.json)
+        print(f"Classement exporté en JSON dans {args.json}")
 
 
 if __name__ == "__main__":
