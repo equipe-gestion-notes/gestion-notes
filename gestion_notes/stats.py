@@ -13,3 +13,8 @@ def mediane(notes):
     if len(triees) % 2:
         return triees[milieu]
     return (triees[milieu - 1] + triees[milieu]) / 2
+
+
+def taux_reussite(moyennes):
+    """Part des étudiants admis (moyenne >= 10), entre 0 et 1."""
+    return sum(1 for m in moyennes if m >= 10) / len(moyennes)
