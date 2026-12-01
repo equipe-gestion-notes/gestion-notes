@@ -19,7 +19,11 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
-    lignes = classer(lire_csv(args.fichier))
+    etudiants = lire_csv(args.fichier)
+    for nom in [nom for nom, notes in etudiants.items() if not notes]:
+        print(f"Attention : {nom} n'a aucune note, il est ignoré.")
+        del etudiants[nom]
+    lignes = classer(etudiants)
     for rang, nom, moy in trier(lignes, args.tri):
         statut = "Admis" if admis(moy) else "Ajourné"
         print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy):<11} {statut}")
