@@ -18,3 +18,9 @@ def mediane(notes):
 def taux_reussite(moyennes):
     """Part des étudiants admis (moyenne >= 10), entre 0 et 1."""
     return sum(1 for m in moyennes if m >= 10) / len(moyennes)
+
+
+def nombre_admis(moyennes):
+    """Nombre d'étudiants admis (moyenne >= 10)."""
+    taux = sum(1 for m in moyennes if m > 10) / len(moyennes)
+    return round(taux * len(moyennes))
